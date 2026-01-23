@@ -1,0 +1,12 @@
+// Configuration file for MongoDB connection settings and service settings goes into the appsettingJson file of your project
+{
+  "MongoDnSettings": {
+    //"ConnectionString": "mongodb://localhost:27017",
+    //"DatabaseName": "MyDatabase",
+    "Host": "localhost",
+    "Port": 27017
+  },
+  "ServiceSettings": {
+    "ServiceName": "my service name which is the database name" //Add the name of the service here
+  }
+}
