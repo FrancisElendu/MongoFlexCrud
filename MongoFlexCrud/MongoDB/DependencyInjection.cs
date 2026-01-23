@@ -23,8 +23,26 @@ namespace MongoFlexCrud.MongoDB
                 var configuration = serviceProvider.GetService<IConfiguration>();
                 var serviceSettings = configuration.GetSection(nameof(ServiceSettings)).Get<ServiceSettings>();
                 var mongoDbSettings = configuration.GetSection(nameof(MongoDbSettings)).Get<MongoDbSettings>();
+
                 var mongoClient = new MongoClient(mongoDbSettings.ConnectionString);
                 return mongoClient.GetDatabase(serviceSettings.ServiceName);
+
+                ////or use this code for retry logic and comment out lines 27 and 28
+                //var mongoClientSettings = MongoClientSettings.FromConnectionString(
+                //    mongoDbSettings.ConnectionString);
+
+                //// 🔁 Enable retries
+                //mongoClientSettings.RetryWrites = true;
+                //mongoClientSettings.RetryReads = true;
+
+                //// Optional but recommended
+                //mongoClientSettings.ServerSelectionTimeout = TimeSpan.FromSeconds(10);
+                //mongoClientSettings.ConnectTimeout = TimeSpan.FromSeconds(10);
+                //mongoClientSettings.SocketTimeout = TimeSpan.FromSeconds(30);
+
+                //var mongoClient = new MongoClient(mongoClientSettings);
+
+                //return mongoClient.GetDatabase(serviceSettings.ServiceName);
             });
 
             return services;
